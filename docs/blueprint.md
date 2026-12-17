@@ -143,7 +143,7 @@ The panel follows the time on its own clock, so the chip appears on time even wh
 
 ### Home page - Chips - Priority rules
 
-Each chip has up to three priority rules, which change its icon and color depending on other entities.
+Each chip has up to two priority rules, which change its icon and color depending on other entities.
 A rule has an entity, an icon and a color.
 While the rule's entity is on, or active (a climate that is heating or cooling, a cover that is open, and so on), the chip uses the rule's icon and color instead of its own.
 

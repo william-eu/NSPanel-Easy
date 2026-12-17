@@ -412,7 +412,7 @@ While the calendar is `off`, the chip is classified as active from the lead time
 The lead time is a single setting for all calendar chips, sent with `component_val` (`page: mem`, `id: chip_calendar_lead`, the value in minutes; 0 by default, which disables it).
 The panel compares the start time with its own clock every minute, so the chip appears on time with no state change from Home Assistant.
 
-A chip takes up to three priority rules: bindings on the chip's component with the rule number as a suffix, `chipNN:1` to `chipNN:3`.
+A chip takes up to two priority rules: bindings on the chip's component with the rule number as a suffix, `chipNN:1` and `chipNN:2`.
 A rule draws nothing itself, and its chip needs a binding on `chipNN`. While the chip is shown, the first rule (in number order) whose entity is classified as active
 replaces the chip's colour with the rule's `color_on`, and its icon with the rule's `icon_on` or `icon_name` when set. Otherwise the chip keeps its own appearance.
 The rules never change whether the chip is shown: that follows the chip's own entity.

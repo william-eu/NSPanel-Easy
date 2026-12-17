@@ -552,7 +552,7 @@ static SubEntityState sub_classify(const SubBinding &binding, const SubRuntime &
  * @brief Priority rule of a chip binding.
  *
  * @param binding The binding.
- * @return The rule number, from 1 to SUB_CHIP_RULES, for a component "chipNN:1" to "chipNN:3"; 0 for any other.
+ * @return The rule number, from 1 to SUB_CHIP_RULES, for a component "chipNN:1" or "chipNN:2"; 0 for any other.
  */
 static uint8_t sub_chip_rule(const SubBinding &binding) {
   if (strcmp(binding.page, "chips") != 0) {
@@ -567,8 +567,6 @@ static uint8_t sub_chip_rule(const SubBinding &binding) {
     return 1;
   } else if (rule == '2') {
     return 2;
-  } else if (rule == '3') {
-    return 3;
   }  // if (rule)
   return 0;
 }

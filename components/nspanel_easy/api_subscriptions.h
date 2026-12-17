@@ -245,8 +245,8 @@ extern SubRenderFn *sub_renderers;
 /// @brief Number of live bindings.
 extern uint16_t sub_count;
 
-/// @brief Priority rules per chip: bindings on components "chipNN:1" to "chipNN:3" (see chip_sub_render()).
-static constexpr uint8_t SUB_CHIP_RULES = 3;
+/// @brief Priority rules per chip: bindings on components "chipNN:1" and "chipNN:2" (see chip_sub_render()).
+static constexpr uint8_t SUB_CHIP_RULES = 2;
 
 /**
  * @brief Test whether a state string appears in a literal state list.
