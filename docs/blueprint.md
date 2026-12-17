@@ -141,6 +141,29 @@ Several collections on the same day then show as several chips.
 The setting applies to all calendar chips; at zero (the default) they are shown only during the event.
 The panel follows the time on its own clock, so the chip appears on time even when nothing changes in Home Assistant.
 
+### Home page - Chips - Priority rules
+
+Each chip has up to three priority rules, which change its icon and color depending on other entities.
+A rule has an entity, an icon and a color.
+While the rule's entity is on, or active (a climate that is heating or cooling, a cover that is open, and so on), the chip uses the rule's icon and color instead of its own.
+
+- The rules are checked in order (Rule 1 first), and the first active one wins. When no rule is active, the chip uses its own icon and color.
+- The rules only change how the chip looks. The chip is still shown only while its own entity is on (or off, when inverted).
+- A rule without an icon keeps the chip's icon, and a rule without a color keeps the chip's color.
+- A climate counts as active from its `hvac_action` when it has one: heating, cooling, drying or fan. A thermostat set to heat but idle is not active.
+
+For example, a radiator that is amber while a zone asks for heat, and red while the heat pump heats it:
+
+| Setting | Value |
+| --- | --- |
+| Chip 01 - Entity | The zone's climate, e.g. `climate.living_room` |
+| Chip 01 - Icon | `mdi:radiator` |
+| Chip 01 - Icon color | Amber |
+| Chip 01 - Rule 1 - Entity | The heat pump, e.g. `climate.heat_pump` |
+| Chip 01 - Rule 1 - Icon color | Red |
+
+The chip is hidden while the zone is idle, even when the heat pump heats another zone.
+
 ### Home page - Entity State 01-04 - How the value is shown
 
 The panel shows these values itself, straight from the Home Assistant states, so they are always up to date,

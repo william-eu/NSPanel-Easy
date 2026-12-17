@@ -1002,6 +1002,82 @@ blueprint:
           description: *description_icon_color
           default: []
           selector: *color_selector
+        chip01_rule1:
+          name: Chip 01 - Rule 1 - Entity
+          visible:
+            field: chip01
+            operator: exists
+          description: &description_chip_rule >-
+            Priority rule: while this entity is on (or active, e.g. a climate that is heating),
+            the chip uses the icon and color of this rule instead of its own.
+            Rules are checked in order, and the first active one wins.
+            The chip is still shown only while its own entity is on.
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip01_rule1_icon:
+          name: Chip 01 - Rule 1 - Icon
+          visible:
+            field: chip01_rule1
+            operator: exists
+          description: &description_chip_rule_icon "Icon shown while this rule is the first active one. If not set, the chip keeps its own icon."
+          default: []
+          selector: *selector_icon
+        chip01_rule1_icon_color:
+          name: Chip 01 - Rule 1 - Icon color
+          visible:
+            field: chip01_rule1
+            operator: exists
+          description: &description_chip_rule_color "Icon color shown while this rule is the first active one. If not set, the chip keeps its own color."
+          default: []
+          selector: *color_selector
+        chip01_rule2:
+          name: Chip 01 - Rule 2 - Entity
+          visible:
+            field: chip01
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip01_rule2_icon:
+          name: Chip 01 - Rule 2 - Icon
+          visible:
+            field: chip01_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip01_rule2_icon_color:
+          name: Chip 01 - Rule 2 - Icon color
+          visible:
+            field: chip01_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip01_rule3:
+          name: Chip 01 - Rule 3 - Entity
+          visible:
+            field: chip01
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip01_rule3_icon:
+          name: Chip 01 - Rule 3 - Icon
+          visible:
+            field: chip01_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip01_rule3_icon_color:
+          name: Chip 01 - Rule 3 - Icon color
+          visible:
+            field: chip01_rule3
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
         chip02:
           name: Chip 02 - Entity
           description: *description_entity_displayed
@@ -1030,6 +1106,78 @@ blueprint:
             field: chip02
             operator: exists
           description: *description_icon_color
+          default: []
+          selector: *color_selector
+        chip02_rule1:
+          name: Chip 02 - Rule 1 - Entity
+          visible:
+            field: chip02
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip02_rule1_icon:
+          name: Chip 02 - Rule 1 - Icon
+          visible:
+            field: chip02_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip02_rule1_icon_color:
+          name: Chip 02 - Rule 1 - Icon color
+          visible:
+            field: chip02_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip02_rule2:
+          name: Chip 02 - Rule 2 - Entity
+          visible:
+            field: chip02
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip02_rule2_icon:
+          name: Chip 02 - Rule 2 - Icon
+          visible:
+            field: chip02_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip02_rule2_icon_color:
+          name: Chip 02 - Rule 2 - Icon color
+          visible:
+            field: chip02_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip02_rule3:
+          name: Chip 02 - Rule 3 - Entity
+          visible:
+            field: chip02
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip02_rule3_icon:
+          name: Chip 02 - Rule 3 - Icon
+          visible:
+            field: chip02_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip02_rule3_icon_color:
+          name: Chip 02 - Rule 3 - Icon color
+          visible:
+            field: chip02_rule3
+            operator: exists
+          description: *description_chip_rule_color
           default: []
           selector: *color_selector
         chip03:
@@ -1062,6 +1210,78 @@ blueprint:
           description: *description_icon_color
           default: []
           selector: *color_selector
+        chip03_rule1:
+          name: Chip 03 - Rule 1 - Entity
+          visible:
+            field: chip03
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip03_rule1_icon:
+          name: Chip 03 - Rule 1 - Icon
+          visible:
+            field: chip03_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip03_rule1_icon_color:
+          name: Chip 03 - Rule 1 - Icon color
+          visible:
+            field: chip03_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip03_rule2:
+          name: Chip 03 - Rule 2 - Entity
+          visible:
+            field: chip03
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip03_rule2_icon:
+          name: Chip 03 - Rule 2 - Icon
+          visible:
+            field: chip03_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip03_rule2_icon_color:
+          name: Chip 03 - Rule 2 - Icon color
+          visible:
+            field: chip03_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip03_rule3:
+          name: Chip 03 - Rule 3 - Entity
+          visible:
+            field: chip03
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip03_rule3_icon:
+          name: Chip 03 - Rule 3 - Icon
+          visible:
+            field: chip03_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip03_rule3_icon_color:
+          name: Chip 03 - Rule 3 - Icon color
+          visible:
+            field: chip03_rule3
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
         chip04:
           name: Chip 04 - Entity
           description: *description_entity_displayed
@@ -1090,6 +1310,78 @@ blueprint:
             field: chip04
             operator: exists
           description: *description_icon_color
+          default: []
+          selector: *color_selector
+        chip04_rule1:
+          name: Chip 04 - Rule 1 - Entity
+          visible:
+            field: chip04
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip04_rule1_icon:
+          name: Chip 04 - Rule 1 - Icon
+          visible:
+            field: chip04_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip04_rule1_icon_color:
+          name: Chip 04 - Rule 1 - Icon color
+          visible:
+            field: chip04_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip04_rule2:
+          name: Chip 04 - Rule 2 - Entity
+          visible:
+            field: chip04
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip04_rule2_icon:
+          name: Chip 04 - Rule 2 - Icon
+          visible:
+            field: chip04_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip04_rule2_icon_color:
+          name: Chip 04 - Rule 2 - Icon color
+          visible:
+            field: chip04_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip04_rule3:
+          name: Chip 04 - Rule 3 - Entity
+          visible:
+            field: chip04
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip04_rule3_icon:
+          name: Chip 04 - Rule 3 - Icon
+          visible:
+            field: chip04_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip04_rule3_icon_color:
+          name: Chip 04 - Rule 3 - Icon color
+          visible:
+            field: chip04_rule3
+            operator: exists
+          description: *description_chip_rule_color
           default: []
           selector: *color_selector
         chip05:
@@ -1122,6 +1414,78 @@ blueprint:
           description: *description_icon_color
           default: []
           selector: *color_selector
+        chip05_rule1:
+          name: Chip 05 - Rule 1 - Entity
+          visible:
+            field: chip05
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip05_rule1_icon:
+          name: Chip 05 - Rule 1 - Icon
+          visible:
+            field: chip05_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip05_rule1_icon_color:
+          name: Chip 05 - Rule 1 - Icon color
+          visible:
+            field: chip05_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip05_rule2:
+          name: Chip 05 - Rule 2 - Entity
+          visible:
+            field: chip05
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip05_rule2_icon:
+          name: Chip 05 - Rule 2 - Icon
+          visible:
+            field: chip05_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip05_rule2_icon_color:
+          name: Chip 05 - Rule 2 - Icon color
+          visible:
+            field: chip05_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip05_rule3:
+          name: Chip 05 - Rule 3 - Entity
+          visible:
+            field: chip05
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip05_rule3_icon:
+          name: Chip 05 - Rule 3 - Icon
+          visible:
+            field: chip05_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip05_rule3_icon_color:
+          name: Chip 05 - Rule 3 - Icon color
+          visible:
+            field: chip05_rule3
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
         chip06:
           name: Chip 06 - Entity
           description: *description_entity_displayed
@@ -1152,6 +1516,78 @@ blueprint:
           description: *description_icon_color
           default: []
           selector: *color_selector
+        chip06_rule1:
+          name: Chip 06 - Rule 1 - Entity
+          visible:
+            field: chip06
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip06_rule1_icon:
+          name: Chip 06 - Rule 1 - Icon
+          visible:
+            field: chip06_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip06_rule1_icon_color:
+          name: Chip 06 - Rule 1 - Icon color
+          visible:
+            field: chip06_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip06_rule2:
+          name: Chip 06 - Rule 2 - Entity
+          visible:
+            field: chip06
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip06_rule2_icon:
+          name: Chip 06 - Rule 2 - Icon
+          visible:
+            field: chip06_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip06_rule2_icon_color:
+          name: Chip 06 - Rule 2 - Icon color
+          visible:
+            field: chip06_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip06_rule3:
+          name: Chip 06 - Rule 3 - Entity
+          visible:
+            field: chip06
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip06_rule3_icon:
+          name: Chip 06 - Rule 3 - Icon
+          visible:
+            field: chip06_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip06_rule3_icon_color:
+          name: Chip 06 - Rule 3 - Icon color
+          visible:
+            field: chip06_rule3
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
         chip07:
           name: Chip 07 - Entity
           description: *description_entity_displayed
@@ -1180,6 +1616,78 @@ blueprint:
             field: chip07
             operator: exists
           description: *description_icon_color
+          default: []
+          selector: *color_selector
+        chip07_rule1:
+          name: Chip 07 - Rule 1 - Entity
+          visible:
+            field: chip07
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip07_rule1_icon:
+          name: Chip 07 - Rule 1 - Icon
+          visible:
+            field: chip07_rule1
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip07_rule1_icon_color:
+          name: Chip 07 - Rule 1 - Icon color
+          visible:
+            field: chip07_rule1
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip07_rule2:
+          name: Chip 07 - Rule 2 - Entity
+          visible:
+            field: chip07
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip07_rule2_icon:
+          name: Chip 07 - Rule 2 - Icon
+          visible:
+            field: chip07_rule2
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip07_rule2_icon_color:
+          name: Chip 07 - Rule 2 - Icon color
+          visible:
+            field: chip07_rule2
+            operator: exists
+          description: *description_chip_rule_color
+          default: []
+          selector: *color_selector
+        chip07_rule3:
+          name: Chip 07 - Rule 3 - Entity
+          visible:
+            field: chip07
+            operator: exists
+          description: *description_chip_rule
+          default: *selector_entity_single_default_none
+          selector: *chip-entity-selector
+        chip07_rule3_icon:
+          name: Chip 07 - Rule 3 - Icon
+          visible:
+            field: chip07_rule3
+            operator: exists
+          description: *description_chip_rule_icon
+          default: []
+          selector: *selector_icon
+        chip07_rule3_icon_color:
+          name: Chip 07 - Rule 3 - Icon color
+          visible:
+            field: chip07_rule3
+            operator: exists
+          description: *description_chip_rule_color
           default: []
           selector: *color_selector
     climate_settings:
@@ -6173,7 +6681,7 @@ variables:
   # action or a new field in an existing one. The versioning workflow replaces 'next' by the version
   # being released. Releases that keep the contract leave it unchanged, so older firmware keeps working.
   # While it is 'next' (development builds), the minimum firmware check is skipped.
-  min_esphome_version: 2026.11.18
+  min_esphome_version: next
 
   # API version [MAJOR, MINOR] this Blueprint uses, matching api_version in
   # esphome/nspanel_esphome_version.yaml. Raise MINOR when the Blueprint starts calling a new API action,
@@ -8580,36 +9088,106 @@ actions:
                                   icon: !input chip01_icon
                                   icon_color_rgb: !input chip01_icon_color
                                   component: chip01
+                                  rules:
+                                    - entity: !input chip01_rule1
+                                      icon: !input chip01_rule1_icon
+                                      icon_color_rgb: !input chip01_rule1_icon_color
+                                    - entity: !input chip01_rule2
+                                      icon: !input chip01_rule2_icon
+                                      icon_color_rgb: !input chip01_rule2_icon_color
+                                    - entity: !input chip01_rule3
+                                      icon: !input chip01_rule3_icon
+                                      icon_color_rgb: !input chip01_rule3_icon_color
                                 - entity: !input chip02
                                   inverted: !input chip02_inverted
                                   icon: !input chip02_icon
                                   icon_color_rgb: !input chip02_icon_color
                                   component: chip02
+                                  rules:
+                                    - entity: !input chip02_rule1
+                                      icon: !input chip02_rule1_icon
+                                      icon_color_rgb: !input chip02_rule1_icon_color
+                                    - entity: !input chip02_rule2
+                                      icon: !input chip02_rule2_icon
+                                      icon_color_rgb: !input chip02_rule2_icon_color
+                                    - entity: !input chip02_rule3
+                                      icon: !input chip02_rule3_icon
+                                      icon_color_rgb: !input chip02_rule3_icon_color
                                 - entity: !input chip03
                                   inverted: !input chip03_inverted
                                   icon: !input chip03_icon
                                   icon_color_rgb: !input chip03_icon_color
                                   component: chip03
+                                  rules:
+                                    - entity: !input chip03_rule1
+                                      icon: !input chip03_rule1_icon
+                                      icon_color_rgb: !input chip03_rule1_icon_color
+                                    - entity: !input chip03_rule2
+                                      icon: !input chip03_rule2_icon
+                                      icon_color_rgb: !input chip03_rule2_icon_color
+                                    - entity: !input chip03_rule3
+                                      icon: !input chip03_rule3_icon
+                                      icon_color_rgb: !input chip03_rule3_icon_color
                                 - entity: !input chip04
                                   inverted: !input chip04_inverted
                                   icon: !input chip04_icon
                                   icon_color_rgb: !input chip04_icon_color
                                   component: chip04
+                                  rules:
+                                    - entity: !input chip04_rule1
+                                      icon: !input chip04_rule1_icon
+                                      icon_color_rgb: !input chip04_rule1_icon_color
+                                    - entity: !input chip04_rule2
+                                      icon: !input chip04_rule2_icon
+                                      icon_color_rgb: !input chip04_rule2_icon_color
+                                    - entity: !input chip04_rule3
+                                      icon: !input chip04_rule3_icon
+                                      icon_color_rgb: !input chip04_rule3_icon_color
                                 - entity: !input chip05
                                   inverted: !input chip05_inverted
                                   icon: !input chip05_icon
                                   icon_color_rgb: !input chip05_icon_color
                                   component: chip05
+                                  rules:
+                                    - entity: !input chip05_rule1
+                                      icon: !input chip05_rule1_icon
+                                      icon_color_rgb: !input chip05_rule1_icon_color
+                                    - entity: !input chip05_rule2
+                                      icon: !input chip05_rule2_icon
+                                      icon_color_rgb: !input chip05_rule2_icon_color
+                                    - entity: !input chip05_rule3
+                                      icon: !input chip05_rule3_icon
+                                      icon_color_rgb: !input chip05_rule3_icon_color
                                 - entity: !input chip06
                                   inverted: !input chip06_inverted
                                   icon: !input chip06_icon
                                   icon_color_rgb: !input chip06_icon_color
                                   component: chip06
+                                  rules:
+                                    - entity: !input chip06_rule1
+                                      icon: !input chip06_rule1_icon
+                                      icon_color_rgb: !input chip06_rule1_icon_color
+                                    - entity: !input chip06_rule2
+                                      icon: !input chip06_rule2_icon
+                                      icon_color_rgb: !input chip06_rule2_icon_color
+                                    - entity: !input chip06_rule3
+                                      icon: !input chip06_rule3_icon
+                                      icon_color_rgb: !input chip06_rule3_icon_color
                                 - entity: !input chip07
                                   inverted: !input chip07_inverted
                                   icon: !input chip07_icon
                                   icon_color_rgb: !input chip07_icon_color
                                   component: chip07
+                                  rules:
+                                    - entity: !input chip07_rule1
+                                      icon: !input chip07_rule1_icon
+                                      icon_color_rgb: !input chip07_rule1_icon_color
+                                    - entity: !input chip07_rule2
+                                      icon: !input chip07_rule2_icon
+                                      icon_color_rgb: !input chip07_rule2_icon_color
+                                    - entity: !input chip07_rule3
+                                      icon: !input chip07_rule3_icon
+                                      icon_color_rgb: !input chip07_rule3_icon_color
 
                               ##### API subscriptions #####
                               # Components driven directly by ESPHome through Home Assistant state
@@ -8698,9 +9276,26 @@ actions:
                                         {"entity": value.entity, "attribute": "unit_of_measurement",
                                          "page": "home", "component": value.component ~ ":u"}] -%}
                                 {%- endfor -%}
+                                {#- Chip priority rules, on the chip's component with the rule number as suffix (chipNN:1 to chipNN:3).
+                                    The first active rule picks the chip's icon and colour; a rule without a colour keeps the chip's colour -#}
+                                {%- set ns_rules = namespace(items=[]) -%}
+                                {%- for chip in subs_chips
+                                      | selectattr("entity", "string")
+                                      | selectattr("entity", "search", "^[^.]+\\.[^.]+$") -%}
+                                  {%- for rule in chip.rules -%}
+                                    {%- if rule.entity is string and rule.entity is search("^[^.]+\\.[^.]+$") -%}
+                                      {%- set ns_rules.items = ns_rules.items + [{"entity": rule.entity, "page": "chips",
+                                            "component": chip.component ~ ":" ~ loop.index, "icon": rule.icon, "rule": true,
+                                            "icon_color_rgb": rule.icon_color_rgb
+                                                              if rule.icon_color_rgb is list and rule.icon_color_rgb | count == 3
+                                                              else chip.icon_color_rgb}] -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                {%- endfor -%}
                                 {{
                                   (
                                     (subs_chips | map("combine", {"page": "chips"}) | list)
+                                    + ns_rules.items
                                     + ns_buttons.items
                                     + weather
                                     + ns_values.items
@@ -8743,13 +9338,14 @@ actions:
                                         # Icon sent by name with the binding: the override, else the entity's own `icon` attribute
                                         # (except for the domains whose icon follows the state); otherwise none, and the panel
                                         # resolves it from the domain, device class and state with the icon table.
+                                        # A chip priority rule sends only its override: without one, the chip keeps its own icon.
                                         sub_icon_name: >-
                                           {%- set override = repeat.item.icon
                                                 if repeat.item.icon is defined and repeat.item.icon is string and repeat.item.icon is match "mdi:"
                                                 else "" -%}
                                           {%- set icon_attr = state_attr(entity_id, "icon") -%}
                                           {%- set attribute = icon_attr
-                                                if icon_attr is string and icon_attr is match "mdi:" and
+                                                if icon_attr is string and icon_attr is match "mdi:" and repeat.item.rule is not defined and
                                                   entity_id.split(".")[0] not in ["alarm_control_panel", "climate", "cover", "lock", "water_heater"]
                                                 else "" -%}
                                           {%- set override_known = override and

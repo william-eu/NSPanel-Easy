@@ -7,6 +7,7 @@
 
 #include "esphome/components/nextion/nextion.h"
 
+#include <cstdio>  // For snprintf, the names of the priority rules
 #include <string>
 
 #ifdef NSPANEL_EASY_SUBSCRIBE
@@ -83,6 +84,26 @@ void chip_sub_render(const SubBinding &binding, const SubRuntime &rt, const char
         color = look.color;
       }
     }
+
+    // Priority rules: the first rule whose entity is active picks the colour, and the icon when it has one.
+    // The chip's own entity still decides whether the chip is shown.
+    for (uint8_t rule = 1; rule <= SUB_CHIP_RULES; ++rule) {
+      char component[SUB_COMPONENT_LEN + 2];  // The chip's name, ":" and the rule number; too long a name matches none
+      snprintf(component, sizeof(component), "%s:%u", binding.component, static_cast<unsigned>(rule));
+      const uint16_t rule_idx = sub_find_binding("chips", component);
+      if (rule_idx >= sub_count) {
+        continue;  // Rule not set
+      }  // if (rule not bound)
+      const SubRuntime &rule_rt = sub_runtime[rule_idx];
+      if (!rule_rt.has_appearance || rule_rt.last_state != SUB_STATE_ON) {
+        continue;
+      }  // if (rule not active)
+      if (rule_rt.icon_on[0] != '\0') {
+        icon = rule_rt.icon_on;
+      }  // if (rule icon)
+      color = rule_rt.color_on;
+      break;
+    }  // for each rule, by priority
 
     if (icon[0] == '\0') {
       ESP_LOGW(TAG, "%s has no icon, keeping it hidden", binding.component);

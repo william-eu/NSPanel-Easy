@@ -548,6 +548,35 @@ static SubEntityState sub_classify(const SubBinding &binding, const SubRuntime &
   return eval;
 }
 
+/**
+ * @brief Priority rule of a chip binding.
+ *
+ * @param binding The binding.
+ * @return The rule number, from 1 to SUB_CHIP_RULES, for a component "chipNN:1" to "chipNN:3"; 0 for any other.
+ */
+static uint8_t sub_chip_rule(const SubBinding &binding) {
+  if (strcmp(binding.page, "chips") != 0) {
+    return 0;
+  }  // if (not a chip)
+  const size_t len = strlen(binding.component);
+  if (len < 3 || binding.component[len - 2] != ':') {
+    return 0;
+  }  // if (no rule suffix)
+  const char rule = binding.component[len - 1];
+  if (rule == '1') {
+    return 1;
+  } else if (rule == '2') {
+    return 2;
+  } else if (rule == '3') {
+    return 3;
+  }  // if (rule)
+  return 0;
+}
+
+uint16_t sub_find_binding(const char *page, const char *component) {
+  return sub_find_target(sub_bindings, sub_count, page, component);
+}
+
 static void sub_apply(uint16_t idx) {
   const SubBinding &binding = sub_bindings[idx];
   SubRuntime &rt = sub_runtime[idx];
@@ -558,6 +587,18 @@ static void sub_apply(uint16_t idx) {
 
   ESP_LOGV(TAG, "%s.%s%s%s: '%s' => vis=%s", binding.page, binding.component, binding.attribute[0] != '\0' ? "." : "",
            binding.attribute, effective, YESNO(visible));
+
+  // A priority rule draws nothing itself: its chip is drawn again, with the look of its first active rule
+  if (sub_chip_rule(binding) != 0) {
+    char chip[SUB_COMPONENT_LEN];
+    sub_copy(chip, sizeof(chip), binding.component);
+    chip[strlen(chip) - 2] = '\0';  // Without the rule suffix (see sub_chip_rule())
+    const uint16_t chip_idx = sub_find_binding("chips", chip);
+    if (chip_idx < sub_count) {
+      sub_apply(chip_idx);
+    }  // if (chip bound)
+    return;
+  }  // if (priority rule)
 
   if (sub_renderers[idx] != nullptr) {
     sub_renderers[idx](binding, rt, effective, visible);

@@ -245,6 +245,9 @@ extern SubRenderFn *sub_renderers;
 /// @brief Number of live bindings.
 extern uint16_t sub_count;
 
+/// @brief Priority rules per chip: bindings on components "chipNN:1" to "chipNN:3" (see chip_sub_render()).
+static constexpr uint8_t SUB_CHIP_RULES = 3;
+
 /**
  * @brief Test whether a state string appears in a literal state list.
  *
@@ -622,6 +625,15 @@ inline SubAppearance resolve_sub_appearance(SubDomain domain, const char *device
  * @return Render function, or nullptr when the page has no renderer.
  */
 SubRenderFn sub_resolve_renderer(const char *page);
+
+/**
+ * @brief Find the live binding that drives a target.
+ *
+ * @param page Target page.
+ * @param component Target component.
+ * @return Index into sub_bindings / sub_runtime, or sub_count when the target is not bound.
+ */
+uint16_t sub_find_binding(const char *page, const char *component);
 
 /**
  * @brief Load persisted bindings, allocate storage, and resolve renderers.
