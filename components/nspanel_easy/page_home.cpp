@@ -322,6 +322,7 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
       color = look.color;
     }
   }
+  sub_apply_attr_look(rt, icon, color);  // The entity's `icon` and `color` attributes, when it has them
   if (icon[0] == '\0') {
     ESP_LOGW(TAG, "%s has no icon", binding.component);
     return;
@@ -750,6 +751,8 @@ static void home_value_render(const SubBinding &binding, const SubRuntime &rt, c
       icon = look.icon;
     }  // if (resolved)
   }  // if (no pushed icon)
+  uint16_t unused_color = 0;                    // The colour of a value is pushed for the component, not per binding
+  sub_apply_attr_look(rt, icon, unused_color);  // The entity's `icon` attribute, when it has one
   if (strlen(icon) < sizeof(value.icon) && strcmp(value.icon, icon) != 0) {
     strncpy(value.icon, icon, sizeof(value.icon) - 1);
     value.icon[sizeof(value.icon) - 1] = '\0';

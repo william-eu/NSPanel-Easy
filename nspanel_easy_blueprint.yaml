@@ -9307,6 +9307,9 @@ actions:
                                   {%- if domain in color_attributes -%}
                                     {%- set ns_buttons.items = ns_buttons.items + [dict(target,
                                           attribute=color_attributes[domain], component=button.component ~ ":c")] -%}
+                                  {%- elif state_attr(button.entity, "color") is not none -%}
+                                    {%- set ns_buttons.items = ns_buttons.items + [dict(target,
+                                          attribute="color", component=button.component ~ ":c")] -%}
                                   {%- endif -%}
                                   {%- if button.state_entity is string and button.state_entity is search("^[^.]+\\.[^.]+$")
                                         and button.state_entity != button.entity -%}
@@ -9333,6 +9336,26 @@ actions:
                                         {"entity": value.entity, "attribute": "unit_of_measurement",
                                          "page": "home", "component": value.component ~ ":u"}] -%}
                                 {%- endfor -%}
+                                {#- The entity's own `icon` (:i, only without an icon override and for the domains whose icon does not
+                                    follow the state) and `color` (:c) attributes, followed at runtime by the chips, the home page buttons and
+                                    values (icon only) and the climate custom buttons. Only for the entities that have them -#}
+                                {%- set ns_looks = namespace(items=[]) -%}
+                                {%- for item in ((subs_chips | map("combine", {"page": "chips"}) | list)
+                                      + (home_page.custom_buttons | map("combine", {"page": "home"}) | list)
+                                      + (home_page.entity_value | map("combine", {"page": "home", "is_value": true}) | list)
+                                      + (climate_custom_buttons | map("combine", {"page": "climate"}) | list))
+                                      if item.entity is string and item.entity is search("^[^.]+\\.[^.]+$") -%}
+                                  {%- set target = {"entity": item.entity, "page": item.page} -%}
+                                  {%- set icon_attr = state_attr(item.entity, "icon") -%}
+                                  {%- if not (item.icon is string and item.icon | length > 0)
+                                        and icon_attr is string and icon_attr is match "mdi:"
+                                        and item.entity.split(".")[0] not in ["alarm_control_panel", "climate", "cover", "lock", "water_heater"] -%}
+                                    {%- set ns_looks.items = ns_looks.items + [dict(target, attribute="icon", component=item.component ~ ":i")] -%}
+                                  {%- endif -%}
+                                  {%- if item.is_value is not defined and state_attr(item.entity, "color") is not none -%}
+                                    {%- set ns_looks.items = ns_looks.items + [dict(target, attribute="color", component=item.component ~ ":c")] -%}
+                                  {%- endif -%}
+                                {%- endfor -%}
                                 {{
                                   (
                                     (subs_chips | map("combine", {"page": "chips"}) | list)
@@ -9341,6 +9364,7 @@ actions:
                                     + ns_values.items
                                     + (home_page.custom_buttons | map("combine", {"page": "home"}) | list)
                                     + (climate_custom_buttons | map("combine", {"page": "climate"}) | list)
+                                    + ns_looks.items
                                     + (ns.wakeup | map("combine", {"page": "wakeup"}) | list)
                                     + calibration
                                   )

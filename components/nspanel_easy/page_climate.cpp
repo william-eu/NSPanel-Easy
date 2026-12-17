@@ -451,6 +451,7 @@ void climate_sub_render(const SubBinding &binding, const SubRuntime &rt, const c
       color = look.color;
     }  // if (resolved)
   }  // if (no icon from the Blueprint)
+  sub_apply_attr_look(rt, icon, color);  // The entity's `icon` and `color` attributes, when it has them
   if (icon[0] == '\0') {
     icon = Icons::MDI_ALERT_CIRCLE;
   }  // if (still no icon)

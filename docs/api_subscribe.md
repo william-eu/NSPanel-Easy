@@ -355,7 +355,7 @@ stays unique:
 | --- | --- | --- |
 | `buttonNN` | The entity's state | Pressed background, icon and colour, availability, momentary flash |
 | `buttonNN:v` | A value attribute (below), or `last_triggered` for automations and scripts | The value next to the icon, or the momentary flash of a run |
-| `buttonNN:c` | `rgb_color` (lights) or `action` (humidifiers) | The icon colour |
+| `buttonNN:c` | `rgb_color` (lights), `action` (humidifiers), or the entity's own `color` attribute | The icon colour |
 | `buttonNN:s` | The State Indicator Entity's state | The pressed background, instead of the entity's own state |
 | `buttonNN:i` | The entity's own `icon` attribute | Follows an icon that changes at runtime, resolved with the icon names |
 
@@ -374,6 +374,25 @@ They are kept in PSRAM and never persisted, so they cause no restart:
 | `confirm` | int | Bit mask of the buttons asking for a confirmation (bit 0 = `button01`). |
 | `icon_font` | int | Nextion font of the button icons. |
 | `temperature_unit` | string | Unit shown after a climate's current temperature. |
+
+## Icon and colour attributes
+
+The chips, the home page custom buttons and values, and the climate page custom buttons take two optional bindings
+with a role suffix, handled the same way for all of them:
+
+| Component | Binds | Used for |
+| --- | --- | --- |
+| `<component>:i` | The entity's own `icon` attribute | The icon, while the attribute holds a known `mdi:` icon |
+| `<component>:c` | The entity's own `color` attribute | The icon colour, while the attribute holds `[r, g, b]`, `(r, g, b)` or `#rrggbb` (not for the home page values) |
+
+For example, `chip01:c` with `attribute: color` colours `chip01`. Each one needs a binding on the component without
+the suffix. Their values replace the icon and colour resolved from the state, but not the visibility, which still
+follows the state of the main binding. An unusable value (`None`, `unknown`, an unknown icon) falls back to the usual
+appearance. The button pages handle their own roles (see above), where `:c` reads the `color` attribute for the
+domains without a colour attribute of their own.
+
+The Blueprint adds `:i` only when no icon override is set and the entity's icon does not follow its state, and adds
+`:c` only when the entity has a `color` attribute.
 
 ## State classification
 

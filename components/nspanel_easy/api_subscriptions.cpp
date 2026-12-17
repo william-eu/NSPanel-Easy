@@ -8,6 +8,7 @@
 #include "nextion_components.h"
 
 #include <algorithm>
+#include <cctype>  // For isxdigit, the #rrggbb colours
 #include <cinttypes>
 #include <cstdio>
 #include <cstring>
@@ -554,9 +555,89 @@ static SubEntityState sub_classify(const SubBinding &binding, const SubRuntime &
   return eval;
 }
 
+/**
+ * @brief Role of a binding that carries the look of its main binding: 'i' (the `icon` attribute) or 'c' (`color`).
+ *
+ * @param idx Index of the binding.
+ * @return The role; '\0' for any other binding, and for the button pages, which handle their roles themselves.
+ */
+static char sub_attr_role(uint16_t idx) {
+#ifdef NSPANEL_EASY_PAGE_BUTTONS
+  if (sub_renderers[idx] == &buttons_sub_render) {
+    return '\0';  // See buttons_sub_render()
+  }  // if (button page)
+#endif  // NSPANEL_EASY_PAGE_BUTTONS
+  const char *component = sub_bindings[idx].component;
+  const size_t len = strlen(component);
+  if (len < 3 || component[len - 2] != ':') {
+    return '\0';
+  }  // if (no role suffix)
+  const char role = component[len - 1];
+  if (role == 'i') {
+    return 'i';
+  } else if (role == 'c') {
+    return 'c';
+  }  // if (role)
+  return '\0';  // A role of the page's own (e.g. ":u" on the home page values)
+}
+
+static void sub_apply(uint16_t idx);
+
+/**
+ * @brief Keep the value of an ":i" or ":c" binding in the runtime of its main binding, and redraw it on a change.
+ *
+ * @param idx Index of the ":i" or ":c" binding.
+ * @param role Its role, from sub_attr_role().
+ */
+static void sub_apply_attr(uint16_t idx, char role) {
+  const SubBinding &binding = sub_bindings[idx];
+  char component[SUB_COMPONENT_LEN];
+  sub_copy(component, sizeof(component), binding.component);
+  component[strlen(component) - 2] = '\0';  // Without the role suffix (see sub_attr_role())
+  const uint16_t main = sub_find_target(sub_bindings, sub_count, binding.page, component);
+  if (main >= sub_count) {
+    ESP_LOGW(TAG, "%s.%s: no binding for %s", binding.page, binding.component, component);
+    return;
+  }  // if (no main binding)
+
+  SubRuntime &main_rt = sub_runtime[main];
+  const char *value = sub_runtime[idx].state;
+  const bool usable = value[0] != '\0' && !sub_state_in(value, SUB_UNUSABLE_STATES);
+  bool changed = false;
+  if (role == 'i') {
+    char glyph[4] = "";
+    if (usable && !sub_icon_lookup(value, glyph, sizeof(glyph))) {
+      if (sub_icon_names_wanted()) {
+        return;  // Applied once the icon names are in (sub_render_all())
+      }  // if (names still arriving)
+      ESP_LOGW(TAG, "%s.%s: icon '%s' is not known", binding.page, component, value);
+      glyph[0] = '\0';
+    }  // if (name not resolved)
+    changed = strcmp(main_rt.attr_icon, glyph) != 0;
+    sub_copy(main_rt.attr_icon, sizeof(main_rt.attr_icon), glyph);
+  } else if (role == 'c') {
+    uint16_t color = 0;
+    const bool has_color = usable && sub_parse_rgb(value, color);
+    changed = has_color != main_rt.has_attr_color || (has_color && color != main_rt.attr_color);
+    main_rt.attr_color = has_color ? color : 0;
+    main_rt.has_attr_color = has_color;
+  }  // if (role)
+
+  if (changed) {
+    ESP_LOGV(TAG, "%s.%s: %s attribute '%s'", binding.page, component, role == 'i' ? "icon" : "color", value);
+    sub_apply(main);
+  }  // if (changed)
+}
+
 static void sub_apply(uint16_t idx) {
   const SubBinding &binding = sub_bindings[idx];
   SubRuntime &rt = sub_runtime[idx];
+
+  const char role = sub_attr_role(idx);
+  if (role != '\0') {
+    sub_apply_attr(idx, role);  // Draws the main binding, not this one
+    return;
+  }  // if (look of the main binding)
 
   const char *effective = nullptr;
   rt.last_state = sub_classify(binding, rt, effective);
@@ -1369,6 +1450,38 @@ SubAppearance resolve_binding_appearance(const SubBinding &binding, const char *
   look.color = active ? color_on : color_off;
   look.icon = sub_rule_icon(binding.entity, binding.device_class, state, active);
   return look;
+}
+
+bool sub_parse_rgb(const char *text, uint16_t &out) {
+  if (text == nullptr) {
+    return false;
+  }
+  unsigned red = 0;
+  unsigned green = 0;
+  unsigned blue = 0;
+  if (text[0] == '#') {
+    if (strlen(text) != 7 ||
+        !std::all_of(text + 1, text + 7, [](char c) { return std::isxdigit(static_cast<unsigned char>(c)) != 0; }) ||
+        sscanf(text + 1, "%2x%2x%2x", &red, &green, &blue) != 3) {
+      return false;
+    }  // if (not #rrggbb)
+  } else if (sscanf(text, "%*[[(] %u , %u , %u", &red, &green, &blue) != 3) {
+    return false;
+  }  // if (format)
+  if (red > 255 || green > 255 || blue > 255) {
+    return false;
+  }
+  out = static_cast<uint16_t>(((red >> 3) << 11) | ((green >> 2) << 5) | (blue >> 3));
+  return true;
+}
+
+void sub_apply_attr_look(const SubRuntime &rt, const char *&icon, uint16_t &color) {
+  if (rt.attr_icon[0] != '\0') {
+    icon = rt.attr_icon;
+  }  // if (icon attribute)
+  if (rt.has_attr_color) {
+    color = rt.attr_color;
+  }  // if (color attribute)
 }
 
 std::string resolve_entity_icon(const char *entity_id, const char *device_class, const char *state,

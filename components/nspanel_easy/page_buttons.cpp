@@ -362,24 +362,6 @@ static bool button_parse_number(const char *text, float &out) {
 }
 
 /**
- * @brief Parse an rgb_color attribute, as Home Assistant sends it: "[255, 180, 107]" or "(255, 180, 107)".
- *
- * @param text Attribute value.
- * @param out Receives the RGB565 colour.
- * @return false when the text is not three numbers.
- */
-static bool button_parse_rgb(const char *text, uint16_t &out) {
-  unsigned red = 0;
-  unsigned green = 0;
-  unsigned blue = 0;
-  if (sscanf(text, "%*[[(] %u , %u , %u", &red, &green, &blue) != 3 || red > 255 || green > 255 || blue > 255) {
-    return false;
-  }
-  out = static_cast<uint16_t>(((red >> 3) << 11) | ((green >> 2) << 5) | (blue >> 3));
-  return true;
-}
-
-/**
  * @brief Whether a state change of the entity is an activation shown with a momentary flash.
  *
  * Buttons, input buttons and scenes report their last activation as their state.
@@ -479,15 +461,15 @@ static void button_format_value(const char *entity_id, const char *state, const 
  *
  * @param entity_id Entity of the button.
  * @param state State of the entity.
- * @param color Colour attribute: rgb_color (light) or action (humidifier).
+ * @param color Colour attribute: rgb_color (light), action (humidifier), or the entity's `color` attribute.
  * @param color_off Colour of the inactive state.
  * @param out Receives the colour.
- * @return false when the domain has no colour attribute, or it gives no colour.
+ * @return false when the entity has no colour attribute, or it gives no colour.
  */
 static bool button_attribute_color(const char *entity_id, const char *state, const char *color, uint16_t color_off,
                                    uint16_t &out) {
   if (button_domain_is(entity_id, "light")) {
-    return strcmp(state, "on") == 0 && button_parse_rgb(color, out);
+    return strcmp(state, "on") == 0 && sub_parse_rgb(color, out);
   }
   if (button_domain_is(entity_id, "humidifier")) {
     if (strcmp(state, "off") == 0 || strcmp(color, "off") == 0) {
@@ -514,7 +496,8 @@ static bool button_attribute_color(const char *entity_id, const char *state, con
       return true;
     }
   }  // timer
-  return false;
+  // Any other entity with a `color` attribute (e.g. a template entity), sent as "[r, g, b]" or "#rrggbb"
+  return color[0] != '\0' && sub_parse_rgb(color, out);
 }
 
 /**

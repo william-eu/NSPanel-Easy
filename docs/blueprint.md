@@ -141,6 +141,38 @@ Several collections on the same day then show as several chips.
 The setting applies to all calendar chips; at zero (the default) they are shown only during the event.
 The panel follows the time on its own clock, so the chip appears on time even when nothing changes in Home Assistant.
 
+### Icon and color from the entity's attributes
+
+The chips, the home page custom buttons, the buttons of the button pages and the climate page custom buttons follow the entity's own `icon` and `color` attributes while they change.
+The home page Entity States follow the `icon` attribute only.
+This lets one chip or button show several looks, worked out in Home Assistant from as many entities as you need.
+
+- `icon`: an `mdi:` icon. It is followed only when no icon is set for the chip or button in the Blueprint,
+  and not for alarm control panels, climates, covers, locks and water heaters, whose icon follows their state.
+- `color`: `[r, g, b]` or `#rrggbb`. It replaces the color set in the Blueprint.
+  For lights and humidifiers, buttons keep following `rgb_color` and `action`.
+- When the chip or button is shown still follows the entity's state: a chip is shown while its entity is on, as usual.
+
+The panel follows only the attributes that the entity has when the Blueprint sends the panel its settings (at startup, or after a Blueprint change).
+After adding a `color` attribute to an entity that had none, reload the automation.
+Each attribute followed adds one subscription to the panel, shared by all the places that show the same entity.
+
+For example, a radiator chip that is amber while a zone asks for heat that the heat pump does not provide, and red while the heat pump heats it:
+
+```yaml
+template:
+  - binary_sensor:
+      - name: Living room heat demand
+        state: "{{ state_attr('climate.living_room', 'hvac_action') == 'heating' }}"
+        icon: mdi:radiator
+        attributes:
+          color: >-
+            {{ [255, 0, 0] if state_attr('climate.heat_pump', 'hvac_action') == 'heating'
+               else [255, 191, 0] }}
+```
+
+Select this entity as a chip, and leave its icon and color empty. The chip is hidden while the zone does not ask for heat.
+
 ### Home page - Entity State 01-04 - How the value is shown
 
 The panel shows these values itself, straight from the Home Assistant states, so they are always up to date,

@@ -84,6 +84,7 @@ void chip_sub_render(const SubBinding &binding, const SubRuntime &rt, const char
         color = look.color;
       }
     }
+    sub_apply_attr_look(rt, icon, color);  // The entity's `icon` and `color` attributes, when it has them
 
     if (icon[0] == '\0') {
       ESP_LOGW(TAG, "%s has no icon, keeping it hidden", binding.component);

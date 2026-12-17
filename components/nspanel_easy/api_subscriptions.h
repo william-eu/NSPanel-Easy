@@ -216,6 +216,9 @@ struct SubRuntime {
   bool has_appearance;                      ///< Blueprint has pushed appearance in this session
   uint16_t received;                        ///< Updates received in the current statistics window (see sub_log_stats())
   uint16_t next[3];                         ///< Next binding sharing each subscription (see sub_subscribe_all())
+  char attr_icon[4];                        ///< Icon from the entity's `icon` attribute (":i" binding); empty when none
+  uint16_t attr_color;                      ///< Colour from the entity's `color` attribute (":c" binding)
+  bool has_attr_color;                      ///< attr_color holds a colour
 };
 
 /**
@@ -697,6 +700,29 @@ static constexpr uint8_t SUB_ICON_KEY_LEN = 48;
  */
 SubAppearance resolve_binding_appearance(const SubBinding &binding, const char *state, uint16_t color_on,
                                          uint16_t color_off);
+
+/**
+ * @brief Parse a colour as Home Assistant sends an attribute: "[255, 180, 107]", "(255, 180, 107)" or "#ffb46b".
+ *
+ * @param text Attribute value.
+ * @param out Receives the RGB565 colour.
+ * @return false when the text is not a colour.
+ */
+bool sub_parse_rgb(const char *text, uint16_t &out);
+
+/**
+ * @brief Apply the icon and colour that follow the entity's `icon` and `color` attributes.
+ *
+ * The Blueprint adds a binding with the role suffix ":i" (the `icon` attribute, only without an icon override)
+ * or ":c" (the `color` attribute) when the entity has that attribute. Their values are kept in the runtime of
+ * the main binding, and win over the icon and colour resolved from the state. Visibility still follows the state.
+ * Button pages handle their roles themselves.
+ *
+ * @param rt Runtime of the main binding.
+ * @param[in,out] icon Icon resolved from the state; replaced by the attribute's icon when there is one.
+ * @param[in,out] color Colour resolved from the state; replaced by the attribute's colour when there is one.
+ */
+void sub_apply_attr_look(const SubRuntime &rt, const char *&icon, uint16_t &color);
 
 /// @brief Bytes reserved for the icon names (all_icon_names is about 121 KB).
 static constexpr uint32_t SUB_ICON_NAMES_CAPACITY = 160 * 1024;
